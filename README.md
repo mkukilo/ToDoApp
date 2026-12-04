@@ -87,3 +87,26 @@ Der Befehl git fetch lädt lediglich alle neuen Commits, Branches und Metadaten 
 
 ### Was passiert bei git push?
 Bei git push werden alle lokal erstellten Commits des aktuellen Branches, die auf dem Server noch nicht vorhanden sind, in das verknüpfte Remote-Repository hochgeladen. Gleichzeitig wird der Zeiger des entsprechenden Remote-Branches auf den neuesten Commit aktualisiert, sodass der aktuelle Entwicklungsstand für andere Teammitglieder sichtbar und abrufbar wird.
+
+# Szenario 10: Zusammenarbeit im Team (Pull- bzw. Merge-Requests)
+
+Rollen: Entwickler A = Milos Kukilo (stellt das Remote-Repository bereit und entwickelt auf einem eigenen Branch), Entwickler B = Gernot Lepschy (klont das Repository und entwickelt parallel auf einem anderen Branch).
+
+### Wie können mehrere Entwickler gleichzeitig an einem Projekt arbeiten?
+Jede Person arbeitet auf einem eigenen Branch mit eigenen Commits, statt direkt auf dem Hauptbranch zu schreiben. Die Branches werden auf das gemeinsame Remote-Repository gepusht und über Pull Requests überprüft und integriert. Mit git fetch bzw. git pull holt sich jeder die Änderungen der anderen in sein lokales Repository; der Remote-Zeiger origin/master dient dabei als gemeinsamer Austauschpunkt.
+
+### Welche Aufgabe haben Pull Requests bzw. Merge Requests?
+Ein Pull Request meldet die fertigen Änderungen eines Branches zur Integration an. Er macht die Diffs sichtbar, ermöglicht Kommentare und Verbesserungen durch die andere Person vor dem Merge und dokumentiert, wer welche Änderung warum in den Hauptbranch übernommen hat. Erst nach dieser Prüfung wird gemergt.
+
+### Warum sollte der Hauptbranch möglichst stabil bleiben?
+Der Hauptbranch ist der gemeinsame Integrationspunkt: Alle entwickeln von dort aus und können jederzeit pullen. Wenn dort nur getestete und abgestimmte Änderungen landen, bleibt der Stand lauffähig, es entstehen weniger Konflikte und niemand muss unfertigen Code eines anderen Branches übernehmen.
+
+### Vorgehen von Entwickler B (Gernot Lepschy)
+- `git clone https://github.com/mkukilo/ToDoApp.git`
+- `git switch -c feature-categories`
+- Zwei Commits: Kategorien für Aufgabe 1–3 bzw. 4–6 in `todo.txt` (zusätzlich eine Legende)
+- `git push -u origin feature-categories`
+- Pull Request gegen `master` erstellt; nach dem Review wird der Branch in den Hauptbranch gemergt
+- Danach `git switch master && git pull` bei beiden Entwicklern
+
+Hinweis: Der Hauptbranch dieses Repositories heißt `master` und entspricht dem in der Angabe beschriebenen `main`.
