@@ -79,7 +79,11 @@ Stashing ist immer dann sinnvoll, wenn man mitten in der Arbeit an einer Funktio
 ### Was ist der Unterschied zwischen git stash apply und git stash pop?
 Beide Befehle stellen die zuletzt zwischengespeicherten Änderungen aus dem Stash wieder im Working Directory her, unterscheiden sich jedoch darin, was anschließend mit dem Eintrag auf dem Stash-Stapel geschieht. Während git stash pop die Änderungen anwendet und den entsprechenden Eintrag direkt danach aus der Stash-Liste löscht, wendet git stash apply die Änderungen lediglich an und behält die Sicherung weiterhin im Stash-Speicher (was praktisch ist, wenn man dieselben Änderungen auf mehreren Branches anwenden möchte).
 
-#Szenario 9: Mit einem Remote Repository arbeiten
+# Szenario 9: Mit einem Remote Repository arbeiten
 ### Was ist der Unterschied zwischen einem lokalen und einem Remote-Repository?
+Ein lokales Repository liegt direkt auf der Festplatte des eigenen Rechners und ermöglicht es, völlig offline neue Commits, Branches und Änderungen an der Versionsgeschichte vorzunehmen. Ein Remote-Repository befindet sich hingegen auf einem zentralen Server (wie GitHub oder GitLab) und dient als gemeinsame Austauschplattform, über die Entwickler ihre lokalen Stände sichern, synchronisieren und im Team miteinander teilen können.
 ### Woring unterscheiden sich git fetch und git pull?
+Der Befehl git fetch lädt lediglich alle neuen Commits, Branches und Metadaten vom Remote-Repository herunter und aktualisiert die lokalen Remote-Tracking-Branches (z. B. origin/main), ohne jedoch die eigenen Dateien im Working Directory oder den aktuellen lokalen Branch zu verändern. Im Gegensatz dazu führt git pull zuerst ein git fetch aus und integriert die heruntergeladenen Änderungen anschließend sofort per Merge (oder Rebase) in den aktuell ausgecheckten lokalen Branch.
+
 ### Was passiert bei git push?
+Bei git push werden alle lokal erstellten Commits des aktuellen Branches, die auf dem Server noch nicht vorhanden sind, in das verknüpfte Remote-Repository hochgeladen. Gleichzeitig wird der Zeiger des entsprechenden Remote-Branches auf den neuesten Commit aktualisiert, sodass der aktuelle Entwicklungsstand für andere Teammitglieder sichtbar und abrufbar wird.
