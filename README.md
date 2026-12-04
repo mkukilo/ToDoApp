@@ -105,7 +105,8 @@ Der Hauptbranch ist der gemeinsame Integrationspunkt: Alle entwickeln von dort a
 - `git switch -c feature-categories`
 - Zwei Commits: Kategorien für Aufgabe 1–3 bzw. 4–6 in `todo.txt` (zusätzlich eine Legende)
 - `git push -u origin feature-categories`
-- Pull Request gegen `master` erstellt; nach dem Review wird der Branch in den Hauptbranch gemergt
+- Pull Request gegen `master` erstellt: https://github.com/mkukilo/ToDoApp/pull/1
+- Nach dem Review wird der Branch in den Hauptbranch gemergt
 - Danach `git switch master && git pull` bei beiden Entwicklern
 
 Hinweis: Der Hauptbranch dieses Repositories heißt `master` und entspricht dem in der Angabe beschriebenen `main`.
