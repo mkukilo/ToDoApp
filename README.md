@@ -15,7 +15,7 @@ Einen vollständigen Schnappschuss des aktuellen Projektzustands aus der Staging
 
 # Szenario 2: Änderungen nachvollziehen
 ### Was zeigt git diff an?
-git diff vergleicht das aktuelle Working Directory mit der Staging Area bzw. dem letzen Commit, falls es nichts in der staging Area gibt. Es zeigt auch zeilenweise Änderungen an, die seitdem an bereits versionierten Dateien vorgenommen, aber noch nicht für den nächsten Commit vorgemerkt wurden.
+git diff vergleicht das aktuelle Working Directory mit der Staging Area bzw. dem letzten Commit, falls es nichts in der staging Area gibt. Es zeigt auch zeilenweise Änderungen an, die seitdem an bereits versionierten Dateien vorgenommen, aber noch nicht für den nächsten Commit vorgemerkt wurden.
 
 ### Worin unterscheiden sich git diff und git diff --staged?
 git diff zeigt ausschließlich die noch nicht vorgemerkten Änderungen im Working Directory.
@@ -30,14 +30,14 @@ git restore bringt geänderten Dateien im Working Directory auf den Stand des le
 git restore --staged entfernt Dateien aus der staging Area, ohne die Änderungen an der Datei selbst rückgängig zu machen.
 
 ### Welche Änderungen gehen beim Wiederherstellen einer Datei verloren?
-Alle lokalen, noch nicht committeten Änderungen seit dem letzen git add oder git commit
+Alle lokalen, noch nicht committeten Änderungen seit dem letzten git add oder git commit
 
 # Szenario 4: Ein neues Feature entwickeln (Branching)
 ### Warum verwendet man Branches?
 Branches werden verwendet, um die Entwicklungsarbeit an neuen Funktionen, Fehlerbehebungen oder Experimenten vom stabilen Hauptprojekt zu isolieren. Dadurch entsteht eine parallele Arbeitslinie, in der frei Änderungen vorgenommen und committet werden können, ohne die bestehende und funktionierende Codebasis zu gefährden.
 
 ### Was passiert mit den Dateien beim Wechsel zwischen Branches?
-Beim Wechsel auf einen anderen Branch passt git den Inhalt der Dateien im Working Directory automatisch so an, dass sie dem Stand des letzten Commits auf dem Ziel-Branch enstprechen. Dateien, die nur auf dme neuen Branch existieren, erscheinen im Ordner, während Änderungen, die ausschließlich auf dem vorherigen Branch committet wurden, vorübergehend aus dem Arbeitsverzeichnis verschwinden.
+Beim Wechsel auf einen anderen Branch passt git den Inhalt der Dateien im Working Directory automatisch so an, dass sie dem Stand des letzten Commits auf dem Ziel-Branch entsprechen. Dateien, die nur auf dem neuen Branch existieren, erscheinen im Ordner, während Änderungen, die ausschließlich auf dem vorherigen Branch committet wurden, vorübergehend aus dem Arbeitsverzeichnis verschwinden.
 
 ### Welche Vorteile bietet die Entwicklung neuer Funktionen in eigenen Branches?
 
@@ -60,7 +60,6 @@ Ein Merge-Konflikt entsteht immer dann, wenn zwei unterschiedliche Branches dies
 ### Wie kennzeichnet Git widersprüchliche Änderungen?
 Git markiert die betroffenen Stellen direkt innerhalb der jeweiligen Datei mit speziellen Konfliktmarkierungen (<<<<<<<, ======= und >>>>>>>). Der Bereich zwischen <<<<<<< HEAD und ======= zeigt dabei den aktuellen Stand des Ziel-Branches an, während der Abschnitt zwischen ======= und >>>>>>> <branch-name> die konkurrierenden Änderungen aus dem einzubindenden Branch darstellt.
 ### Wie kann ein Merge-Konflikt aufgelöst werden?
-Wie kann ein Merge-Konflikt aufgelöst werden?
 Um einen Merge-Konflikt aufzulösen, öffnet man die betroffene Datei in einem Editor, entscheidet sich manuell für eine der beiden Versionen (oder kombiniert beide sinnvoll) und entfernt anschließend sämtliche Konfliktmarkierungen (<<<<<<<, =======, >>>>>>>) vollständig. Danach wird die bereinigte Datei mit git add als gelöst vorgemerkt und der Merge-Vorgang mit git commit regulär abgeschlossen.
 
 # Szenario 7: Einen Fehler in der Versionsgeschichte korrigieren
@@ -82,8 +81,32 @@ Beide Befehle stellen die zuletzt zwischengespeicherten Änderungen aus dem Stas
 # Szenario 9: Mit einem Remote Repository arbeiten
 ### Was ist der Unterschied zwischen einem lokalen und einem Remote-Repository?
 Ein lokales Repository liegt direkt auf der Festplatte des eigenen Rechners und ermöglicht es, völlig offline neue Commits, Branches und Änderungen an der Versionsgeschichte vorzunehmen. Ein Remote-Repository befindet sich hingegen auf einem zentralen Server (wie GitHub oder GitLab) und dient als gemeinsame Austauschplattform, über die Entwickler ihre lokalen Stände sichern, synchronisieren und im Team miteinander teilen können.
-### Woring unterscheiden sich git fetch und git pull?
+### Worin unterscheiden sich git fetch und git pull?
 Der Befehl git fetch lädt lediglich alle neuen Commits, Branches und Metadaten vom Remote-Repository herunter und aktualisiert die lokalen Remote-Tracking-Branches (z. B. origin/main), ohne jedoch die eigenen Dateien im Working Directory oder den aktuellen lokalen Branch zu verändern. Im Gegensatz dazu führt git pull zuerst ein git fetch aus und integriert die heruntergeladenen Änderungen anschließend sofort per Merge (oder Rebase) in den aktuell ausgecheckten lokalen Branch.
 
 ### Was passiert bei git push?
 Bei git push werden alle lokal erstellten Commits des aktuellen Branches, die auf dem Server noch nicht vorhanden sind, in das verknüpfte Remote-Repository hochgeladen. Gleichzeitig wird der Zeiger des entsprechenden Remote-Branches auf den neuesten Commit aktualisiert, sodass der aktuelle Entwicklungsstand für andere Teammitglieder sichtbar und abrufbar wird.
+
+# Szenario 10: Zusammenarbeit im Team (Pull- bzw. Merge-Requests)
+
+Rollen: Entwickler A = Milos Kukilo (stellt das Remote-Repository bereit und entwickelt auf einem eigenen Branch), Entwickler B = Gernot Lepschy (klont das Repository und entwickelt parallel auf einem anderen Branch).
+
+### Wie können mehrere Entwickler gleichzeitig an einem Projekt arbeiten?
+Jede Person arbeitet auf einem eigenen Branch mit eigenen Commits, statt direkt auf dem Hauptbranch zu schreiben. Die Branches werden auf das gemeinsame Remote-Repository gepusht und über Pull Requests überprüft und integriert. Mit git fetch bzw. git pull holt sich jeder die Änderungen der anderen in sein lokales Repository; der Remote-Zeiger origin/master dient dabei als gemeinsamer Austauschpunkt.
+
+### Welche Aufgabe haben Pull Requests bzw. Merge Requests?
+Ein Pull Request meldet die fertigen Änderungen eines Branches zur Integration an. Er macht die Diffs sichtbar, ermöglicht Kommentare und Verbesserungen durch die andere Person vor dem Merge und dokumentiert, wer welche Änderung warum in den Hauptbranch übernommen hat. Erst nach dieser Prüfung wird gemergt.
+
+### Warum sollte der Hauptbranch möglichst stabil bleiben?
+Der Hauptbranch ist der gemeinsame Integrationspunkt: Alle entwickeln von dort aus und können jederzeit pullen. Wenn dort nur getestete und abgestimmte Änderungen landen, bleibt der Stand lauffähig, es entstehen weniger Konflikte und niemand muss unfertigen Code eines anderen Branches übernehmen.
+
+### Vorgehen von Entwickler B (Gernot Lepschy)
+- `git clone https://github.com/mkukilo/ToDoApp.git`
+- `git switch -c feature-categories`
+- Zwei Commits: Kategorien für Aufgabe 1–3 bzw. 4–6 in `todo.txt` (zusätzlich eine Legende)
+- `git push -u origin feature-categories`
+- Pull Request gegen `master` erstellt: https://github.com/mkukilo/ToDoApp/pull/1
+- Nach dem Review wird der Branch in den Hauptbranch gemergt
+- Danach `git switch master && git pull` bei beiden Entwicklern
+
+Hinweis: Der Hauptbranch dieses Repositories heißt `master` und entspricht dem in der Angabe beschriebenen `main`.
